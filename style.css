@@ -136,11 +136,14 @@ td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pub-links { margin-left: 0.75rem; font-variant: small-caps; letter-spacing: 0.04em; }
 .badge { font-size: 0.75rem; font-variant: small-caps; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 0 0.4rem; margin-left: 0.5rem; color: var(--ink-soft); white-space: nowrap; }
 
-/* Trombone gallery: columns keep each photo's own shape */
-.gallery { columns: 2 17rem; column-gap: 1.25rem; margin-top: 2rem; }
-.gallery figure { break-inside: avoid; margin: 0 0 1.25rem; }
-.gallery img { width: 100%; border: 1px solid var(--rule); }
-.hero-photo { margin: 0 0 2rem; }
+/* Trombone gallery: landscapes run full width; portraits share a row.
+   Each portrait's --ar (width / height) sets its share of the row, so both come out the same height. */
+.gallery { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.25rem; }
+.gallery figure { margin: 0; }
+.gallery .pair { display: flex; gap: 1.25rem; }
+.gallery .pair figure { flex: var(--ar) 1 0; min-width: 0; }
+.gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.hero-photo { margin: 0 0 1.25rem; }
 .hero-photo img { width: 100%; border: 1px solid var(--rule); }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 3rem; font-size: 0.85rem; color: var(--ink-soft); }
